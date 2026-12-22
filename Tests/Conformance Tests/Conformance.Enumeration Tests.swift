@@ -3,16 +3,16 @@ import Testing
 
 @Suite struct `Conformance.Enumeration Tests` {
     @Test func `a value that is there twice is named`() {
-        #expect(Conformance.Enumeration.violation(contents: [Twice.one, .two]) == "one is in allCases more than once")
+        #expect(Conformance.Enumeration.violation(contents: [Twice.one, .two])?.description == "one is in allCases more than once")
     }
 
     @Test func `a value that is left out is named`() {
-        #expect(Conformance.Enumeration.violation(contents: [Short.one, .two]) == "allCases has 1 values, not 2")
+        #expect(Conformance.Enumeration.violation(contents: [Short.one, .two])?.description == "allCases has 1 values, not 2")
     }
 
     @Test func `a value in the place of another is named`() {
         #expect(
-            Conformance.Enumeration.violation(contents: [Turned.one, .two]) == "allCases has two in the place of one"
+            Conformance.Enumeration.violation(contents: [Turned.one, .two])?.description == "allCases has two in the place of one"
         )
     }
 

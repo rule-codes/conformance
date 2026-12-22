@@ -3,17 +3,17 @@ extension Conformance {
 }
 
 extension Conformance.Hashing {
-    public static func violation<Value: Hashable>(groups: [[Value]]) -> String? {
+    public static func violation<Value: Hashable>(groups: [[Value]]) -> Conformance.Violation? {
         if let violation = Conformance.Equality.violation(groups: groups) { return violation }
         for (i, left) in groups.enumerated() {
             for (j, right) in groups.enumerated() {
                 for a in left {
                     for b in right {
                         if i == j, hashes(of: a) != hashes(of: b) {
-                            return "\(a) == \(b) is true and their hashes differ"
+                            return .init("\(a) == \(b) is true and their hashes differ")
                         }
                         if i != j, hashes(of: a) == hashes(of: b) {
-                            return "\(a) == \(b) is false and their hashes are equal for every seed"
+                            return .init("\(a) == \(b) is false and their hashes are equal for every seed")
                         }
                     }
                 }

@@ -3,11 +3,11 @@ import Testing
 
 @Suite struct `Conformance.Equality Tests` {
     @Test func `an equality that holds one way round only is named`() {
-        #expect(Conformance.Equality.violation(groups: [[OneWay.left], [.right]]) == "right == left is true")
+        #expect(Conformance.Equality.violation(groups: [[OneWay.left], [.right]])?.description == "right == left is true")
     }
 
     @Test func `an equality that is always true is named`() {
-        #expect(Conformance.Equality.violation(groups: [[Always.one], [.two]]) == "one == two is true")
+        #expect(Conformance.Equality.violation(groups: [[Always.one], [.two]])?.description == "one == two is true")
     }
 
     @Test func `an equality that keeps the laws has no violation`() {

@@ -11,11 +11,11 @@ import Testing
     ])
     fileprivate func `an operator that disagrees with the order is named`(broken: Operator, violation: String) {
         let values = [Flawed(value: 1, broken: broken), Flawed(value: 2, broken: broken)]
-        #expect(Conformance.Order.violation(ascending: values) == violation)
+        #expect(Conformance.Order.violation(ascending: values)?.description == violation)
     }
 
     @Test func `an order that holds one way round only is named`() {
-        #expect(Conformance.Order.violation(ascending: [Both.one, .two]) == "one > two is true")
+        #expect(Conformance.Order.violation(ascending: [Both.one, .two])?.description == "one > two is true")
     }
 
     @Test func `an order that keeps the laws has no violation`() {

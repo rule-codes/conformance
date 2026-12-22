@@ -17,7 +17,7 @@ import Testing
         (.slice, "the slice from 0 to 1 is []"),
     ])
     fileprivate func `a collection that breaks one law is named`(broken: Law, violation: String) {
-        #expect(Conformance.Collection.violation(of: Flawed(broken: broken), contents: [1, 2, 3]) == violation)
+        #expect(Conformance.Collection.violation(of: Flawed(broken: broken), contents: [1, 2, 3])?.description == violation)
     }
 
     @Test func `a collection that keeps the laws has no violation`() {

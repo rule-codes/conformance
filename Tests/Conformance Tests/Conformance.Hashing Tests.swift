@@ -3,19 +3,19 @@ import Testing
 
 @Suite struct `Conformance.Hashing Tests` {
     @Test func `an equality that is always true is named`() {
-        #expect(Conformance.Hashing.violation(groups: [[Always.one], [.two]]) == "one == two is true")
+        #expect(Conformance.Hashing.violation(groups: [[Always.one], [.two]])?.description == "one == two is true")
     }
 
     @Test func `equal values with different hashes are named`() {
         #expect(
-            Conformance.Hashing.violation(groups: [[Split(name: "a", note: 1), Split(name: "a", note: 2)]])
+            Conformance.Hashing.violation(groups: [[Split(name: "a", note: 1), Split(name: "a", note: 2)]])?.description
                 == "a1 == a2 is true and their hashes differ"
         )
     }
 
     @Test func `a hash that leaves out what tells two values apart is named`() {
         #expect(
-            Conformance.Hashing.violation(groups: [[Constant.one], [.two]])
+            Conformance.Hashing.violation(groups: [[Constant.one], [.two]])?.description
                 == "one == two is false and their hashes are equal for every seed"
         )
     }

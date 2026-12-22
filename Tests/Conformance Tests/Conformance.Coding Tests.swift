@@ -6,7 +6,7 @@ import Testing
     private func violation<Value: Codable & Equatable>(
         _ pairs: [(value: Value, text: String)],
         refused: [String] = []
-    ) -> String? {
+    ) -> Conformance.Violation? {
         Conformance.Coding.violation(
             pairs: pairs,
             refused: refused,
@@ -16,24 +16,24 @@ import Testing
     }
 
     @Test func `an encoding that is not the known text is named`() {
-        #expect(violation([(Plain(value: 1), "[1]")]) == #"1 encodes to {"value":1}, not [1]"#)
+        #expect(violation([(Plain(value: 1), "[1]")])?.description == #"1 encodes to {"value":1}, not [1]"#)
     }
 
     @Test func `a value that does not encode is named`() {
-        #expect(violation([(Mute(), "{}")]) == "mute does not encode: refused")
+        #expect(violation([(Mute(), "{}")])?.description == "mute does not encode: refused")
     }
 
     @Test func `a decoding that gives another value is named`() {
-        #expect(violation([(Forgetful(value: 1), #"{"value":1}"#)]) == #"{"value":1} decodes to 0, not 1"#)
+        #expect(violation([(Forgetful(value: 1), #"{"value":1}"#)])?.description == #"{"value":1} decodes to 0, not 1"#)
     }
 
     @Test func `a known text that does not decode is named`() {
-        #expect(violation([(Deaf(), "{}")]) == "{} does not decode: refused")
+        #expect(violation([(Deaf(), "{}")])?.description == "{} does not decode: refused")
     }
 
     @Test func `a malformed text that decodes is named`() {
         #expect(
-            violation([(Lenient(value: 1), #"{"value":1}"#)], refused: ["{}"]) == "{} decodes to 0 and is not refused"
+            violation([(Lenient(value: 1), #"{"value":1}"#)], refused: ["{}"])?.description == "{} decodes to 0 and is not refused"
         )
     }
 
