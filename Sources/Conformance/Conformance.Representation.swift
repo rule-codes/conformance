@@ -3,6 +3,7 @@ extension Conformance {
 }
 
 extension Conformance.Representation {
+    @inlinable
     public static func violation<Value: RawRepresentable & Equatable>(
         pairs: [(value: Value, raw: Value.RawValue)],
         refused: [Value.RawValue]
@@ -20,7 +21,8 @@ extension Conformance.Representation {
 }
 
 extension RawRepresentable where RawValue: Equatable {
-    fileprivate func violation(raw: RawValue) -> Conformance.Violation? {
+    @inlinable
+    func violation(raw: RawValue) -> Conformance.Violation? {
         self.rawValue == raw ? nil : .init("the raw value of \(self) is \(self.rawValue), not \(raw)")
     }
 }

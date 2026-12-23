@@ -3,6 +3,7 @@ extension Conformance {
 }
 
 extension Conformance.Equality {
+    @inlinable
     public static func violation<Value: Equatable>(groups: [[Value]]) -> Conformance.Violation? {
         for (i, left) in groups.enumerated() {
             for (j, right) in groups.enumerated() {

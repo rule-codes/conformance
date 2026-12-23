@@ -3,6 +3,7 @@ extension Conformance {
 }
 
 extension Conformance.Sequence {
+    @inlinable
     public static func violation<Values: Swift.Sequence>(
         of values: Values,
         contents: [Values.Element]

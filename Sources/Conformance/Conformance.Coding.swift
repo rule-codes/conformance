@@ -3,6 +3,7 @@ extension Conformance {
 }
 
 extension Conformance.Coding {
+    @inlinable
     public static func violation<Value: Codable & Equatable, Encoding: Swift.Error, Decoding: Swift.Error>(
         pairs: [(value: Value, text: String)],
         refused: [String],
