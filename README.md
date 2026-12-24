@@ -22,3 +22,18 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Conformance
+
+- `Conformance` (enum)
+- `Conformance.Coding` (enum)
+- `Conformance.Collection` (enum)
+- `Conformance.Enumeration` (enum)
+- `Conformance.Equality` (enum)
+- `Conformance.Hashing` (enum)
+- `Conformance.Order` (enum)
+- `Conformance.Representation` (enum)
+- `Conformance.Sequence` (enum)
+- `Conformance.Violation` (struct)
