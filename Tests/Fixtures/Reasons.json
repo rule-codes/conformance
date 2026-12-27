@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Sources/Conformance/Conformance.Collection.swift violation index",
+    "digest": "b8879449303048f7-c35350d483d20b9e",
+    "claim": "safe",
+    "reason": "end starts at startIndex and moves only by index(after:). The line before, `if !(end < values.endIndex) { return ... }`, leaves unless end is below endIndex, so the subscript gets the index of an element, which a Collection accepts.",
+    "writer": 9715
+  },
+  {
+    "place": "Sources/Conformance/Conformance.Collection.swift violation index",
+    "digest": "cd225f1f7acf0525-c35350d483d20b9e",
+    "claim": "safe",
+    "reason": "start and end are startIndex moved i and j times by index(after:), each move behind `if ... < values.endIndex`, and the first loop returned unless contents.count moves lead exactly to endIndex. The loops hold i <= j <= contents.count, so the offset j - i leads from start to end, which is at most endIndex.",
+    "writer": 9715
+  },
+  {
+    "place": "Sources/Conformance/Conformance.Collection.swift violation index",
+    "digest": "266d79b75cceb023-c35350d483d20b9e",
+    "claim": "safe",
+    "reason": "start and end are startIndex moved by index(after:) behind `if ... < values.endIndex`, so both are indices of the collection, and `guard start <= end` at the top of the loop leaves unless end is not before start.",
+    "writer": 9715
+  },
+  {
+    "place": "Sources/Conformance/Conformance.Collection.swift violation index",
+    "digest": "2af7bec13362f7a0-c35350d483d20b9e",
+    "claim": "safe",
+    "reason": "`guard start <= end` at the top of the loop makes the range one that exists, and start and end are startIndex moved by index(after:) behind `if ... < values.endIndex`, so the range lies within startIndex..<endIndex, which a Collection accepts.",
+    "writer": 9715
+  },
+  {
+    "place": "Sources/Conformance/Conformance.Hashing.swift hash unseen",
+    "digest": "cb9eae8d778f88ab-87edbcfbbeeb21c3",
+    "claim": "safe",
+    "reason": "The hasher is the local one that `var hasher = Hasher()` made three lines above, and it is finalized once, as the last use. Hasher.finalize() documents no value that it refuses, and it works on a copy of the state.",
+    "writer": 9715
+  }
+]

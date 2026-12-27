@@ -20,6 +20,14 @@ import Testing
         )
     }
 
+    @Test func `two values whose hashes are equal for one seed only have no violation`() {
+        let memory = Memory()
+        #expect(
+            Conformance.Hashing.violation(groups: [[Coincidence(value: 1, memory: memory)], [Coincidence(value: 2, memory: memory)]])
+                == nil
+        )
+    }
+
     @Test func `a hash that keeps the laws has no violation`() {
         #expect(Conformance.Hashing.violation(groups: [["a", "a"], ["b"], [""]]) == nil)
     }
@@ -49,4 +57,22 @@ private enum Constant: Hashable {
     case one, two
 
     func hash(into hasher: inout Hasher) {}
+}
+
+private final class Memory {
+    var first: Int?
+}
+
+private struct Coincidence: Hashable {
+    let value: Int
+    let memory: Memory
+
+    static func == (left: Self, right: Self) -> Bool { left.value == right.value }
+
+    func hash(into hasher: inout Hasher) {
+        let state = hasher.finalize()
+        let first = memory.first ?? state
+        memory.first = first
+        if state != first { hasher.combine(value) }
+    }
 }

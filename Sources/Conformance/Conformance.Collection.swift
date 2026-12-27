@@ -15,39 +15,40 @@ extension Conformance.Collection {
         if values.count != contents.count { return .init("count is \(values.count), not \(contents.count)") }
         if values.isEmpty != contents.isEmpty { return .init("isEmpty is \(values.isEmpty) for \(contents.count) elements") }
 
+        var indices = values.indices.makeIterator()
         var end = values.startIndex
         for (position, expected) in contents.enumerated() {
             if end == values.endIndex { return .init("endIndex is at \(position), not \(contents.count)") }
-            if values[end] != expected { return .init("the element at \(position) is \(values[end]), not \(expected)") }
+            if !(end < values.endIndex) { return .init("the index at \(position) < endIndex is false") }
+            let element = values[end]
+            if element != expected { return .init("the element at \(position) is \(element), not \(expected)") }
             let next = values.index(after: end)
             if !(end < next) { return .init("index(after:) does not ascend at \(position)") }
+            if indices.next() != end { return .init("indices differ from repeated index(after:)") }
             end = next
         }
         if end != values.endIndex { return .init("endIndex is not at \(contents.count)") }
-
-        var indices = values.indices.makeIterator()
-        var index = values.startIndex
-        for _ in contents.indices {
-            if indices.next() != index { return .init("indices differ from repeated index(after:)") }
-            index = values.index(after: index)
-        }
         if indices.next() != nil { return .init("indices differ from repeated index(after:)") }
 
         var start = values.startIndex
         for i in 0...contents.count {
             var end = start
             for j in i...contents.count {
+                guard start <= end else { return .init("the index at \(i) <= the index at \(j) is false") }
                 if values.index(start, offsetBy: j - i) != end {
                     return .init("index(_:offsetBy:) from \(i) by \(j - i) differs from repeated index(after:)")
                 }
                 let distance = values.distance(from: start, to: end)
                 if distance != j - i { return .init("distance(from:to:) from \(i) to \(j) is \(distance)") }
-                if !values[start..<end].elementsEqual(contents[i..<j]) {
-                    return .init("the slice from \(i) to \(j) is \(Array(values[start..<end]))")
+                let slice = values[start..<end]
+                if !slice.elementsEqual(contents[..<j].dropFirst(i)) {
+                    var elements: [Values.Element] = []
+                    for element in slice { elements.append(element) }
+                    return .init("the slice from \(i) to \(j) is \(elements)")
                 }
-                if j < contents.count { end = values.index(after: end) }
+                if end < values.endIndex { end = values.index(after: end) }
             }
-            if i < contents.count { start = values.index(after: start) }
+            if start < values.endIndex { start = values.index(after: start) }
         }
         return nil
     }
