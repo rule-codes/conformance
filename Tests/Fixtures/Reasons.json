@@ -26,12 +26,5 @@
     "claim": "safe",
     "reason": "`guard start <= end` at the top of the loop makes the range one that exists, and start and end are startIndex moved by index(after:) behind `if ... < values.endIndex`, so the range lies within startIndex..<endIndex, which a Collection accepts.",
     "writer": 9715
-  },
-  {
-    "place": "Sources/Conformance/Conformance.Hashing.swift hash unseen",
-    "digest": "cb9eae8d778f88ab-87edbcfbbeeb21c3",
-    "claim": "safe",
-    "reason": "The hasher is the local one that `var hasher = Hasher()` made three lines above, and it is finalized once, as the last use. Hasher.finalize() documents no value that it refuses, and it works on a copy of the state.",
-    "writer": 9715
   }
 ]
